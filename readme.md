@@ -219,6 +219,7 @@ Different keys for the two directions: a public key anyone can use, a private ke
 - **[RSA](RSA.md)** - factoring-based encryption and signatures; the classic, still common in certificates
 - **[DSA](DSA.md)** - discrete-log signatures; legacy, deprecated by NIST in 2023, kept for reference
 - **[Diffie-Hellman](Diffie-Hellman.md)** - the original key exchange over finite fields
+- **[P-256 and Elliptic Curves, Step by Step](P-256.md)** - start here for elliptic curves: pictures, a toy curve you can check by hand, then the real P-256 numbers
 - **[ECDSA](ECDSA.md)** - elliptic-curve signatures; small keys, used in TLS and Bitcoin
 - **[Ed25519](Ed25519.md)** - modern elliptic-curve signatures; fast, deterministic, hard to misuse
 - **[X25519](X25519.md)** - modern elliptic-curve key exchange; the TLS 1.3 and SSH default
