@@ -33,7 +33,9 @@ the risk — or use [Ed25519](Ed25519.md), which builds that in.
 ## Popular curves
 
 - **secp256k1** — `y² = x³ + 7`; used by Bitcoin and Ethereum.
-- **secp256r1 / P-256** — NIST curve; the TLS default for ECDSA.
+- **secp256r1 / P-256** — NIST curve; the TLS default for ECDSA. New to
+  elliptic curves? [P-256 and Elliptic Curves, Step by Step](P-256.md) builds
+  it up from a toy curve you can check by hand.
 
 ## When to use it
 
@@ -65,6 +67,7 @@ priv.public_key().verify(sig, b"message", ec.ECDSA(hashes.SHA256()))  # raises i
 
 ## See also
 
+- [P-256 and Elliptic Curves, Step by Step](P-256.md) — the curve math explained slowly, with worked numbers
 - [Ed25519](Ed25519.md) — modern EC signatures, deterministic `k`
 - [X25519](X25519.md) — the key-exchange counterpart on a similar curve
 - [DSA](DSA.md) — the finite-field ancestor
