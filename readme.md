@@ -212,6 +212,64 @@ Understanding the relationship between certificate standards:
 
 **Reference:** [Public-key cryptography - Wikipedia](https://en.wikipedia.org/wiki/Public-key_cryptography)
 
+### Modern Cryptography at a Glance
+
+New to this? Read this part first, then
+[P-256 and Elliptic Curves, Step by Step](P-256.md), which builds the most
+common modern algorithm from scratch with numbers you can check by hand.
+
+**Three jobs.** Almost everything in modern cryptography does one of these:
+
+| Job | The question it answers | Where to read more |
+|---|---|---|
+| Keep it secret | Can anyone else read this? | [AES](AES.md) or [ChaCha20-Poly1305](ChaCha20-Poly1305.md), with a key agreed by [ECDH](P-256.md#10-key-exchange-ecdh), [X25519](X25519.md) or ML-KEM |
+| Prove who sent it | Did this really come from them? | Signatures: [ECDSA](ECDSA.md) on P-256, [Ed25519](Ed25519.md), [RSA](RSA.md), ML-DSA. Certificates (the PKI half of this guide) tie a name to a public key. |
+| Check nothing changed | Is this exactly what was sent? | [SHA](SHA.md) hashes, [HMAC](HMAC.md), and the tag built into AES-GCM |
+
+**Two kinds of keys.**
+
+- **Symmetric:** one shared key both locks and unlocks, like a house key you
+  copy for a friend. It is very fast, but it has one problem: how do two
+  strangers on the internet get the same key without anyone else seeing it?
+- **Public-key (asymmetric):** a pair of keys. The **public key** can be shown
+  to the world; the **private key** never leaves its owner. It solves the
+  stranger problem, but it is much slower, so it is used only to agree on a
+  symmetric key and to sign things.
+
+**The trapdoor idea.** Every public-key system rests on a **trapdoor (one-way)
+function**: a calculation that is easy to do and practically impossible to
+undo. Think of mixing two paints: stirring is easy, un-mixing is impossible.
+Your private key is the secret input, your public key is the output, and the
+trapdoor is why publishing the output is safe.
+
+| Family | Easy direction | Hard to undo |
+|---|---|---|
+| [RSA](RSA.md) | multiply two huge primes | split the product back into the primes |
+| [Diffie-Hellman](Diffie-Hellman.md), [DSA](DSA.md) | raise a number to a power on a "clock" (mod p) | find the power |
+| Elliptic curves: [P-256](P-256.md), [X25519](X25519.md), [Ed25519](Ed25519.md) | jump k times along a curve from a fixed point | count the jumps |
+| [Post-quantum](Post-Quantum-Cryptography.md): ML-KEM, ML-DSA | mix a secret into many equations with small random errors | remove the errors |
+
+**How they work together in one HTTPS connection** (TLS 1.3):
+
+1. **Agree on a secret.** Browser and server do an elliptic-curve key exchange
+   ([X25519](X25519.md) or [P-256](P-256.md#p-256-inside-one-https-connection)),
+   increasingly combined with ML-KEM so it also resists future quantum computers.
+2. **Turn it into keys.** [HKDF](Key-Derivation-and-Password-Hashing.md) turns
+   the shared secret into [AES-GCM](AES.md) or
+   [ChaCha20-Poly1305](ChaCha20-Poly1305.md) keys.
+3. **Prove the server is real.** The server sends its certificate and signs the
+   conversation with its private key (usually [ECDSA](ECDSA.md) on P-256, or
+   [RSA](RSA.md)). Your browser checks the certificate chain up to a
+   root it trusts: that is the PKI described in the first half of this guide.
+4. **Send the data.** Everything after that is encrypted and tagged, so it can
+   be neither read nor changed on the way.
+
+**Suggested reading order:** [P-256, Step by Step](P-256.md) →
+[Diffie-Hellman](Diffie-Hellman.md) → [ECDSA](ECDSA.md) → [X25519](X25519.md)
+and [Ed25519](Ed25519.md) → [RSA](RSA.md) →
+[Post-Quantum Cryptography](Post-Quantum-Cryptography.md) →
+[Cryptography FAQ](Cryptography-FAQ.md).
+
 ### Public-Key (Asymmetric)
 
 Different keys for the two directions: a public key anyone can use, a private key you keep.
